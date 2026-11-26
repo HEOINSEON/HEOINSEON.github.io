@@ -476,12 +476,12 @@ function hint(){
   var it=Q.items[Q.i];
   Q.hint=Math.min(Q.hint+1,2);
   if(it.mode==='read'){
-    if(Q.hint===1){ck.glow('h');setMsg('짧은 파란 바늘이 가리키는 숫자가 "시"예요.','info')}
-    else{ck.glow('m');ck.showLabels(true);setMsg('긴 빨간 바늘이 가리키는 숫자 × 5 = "분"이에요. (분 숫자를 표시했어요)','info')}
+    if(Q.hint===1){ck.glow('h');setMsg('먼저 짧은 파란 바늘을 보세요. 이 바늘이 가리키는 숫자가 "시"예요.','info')}
+    else if(needMin(it)){ck.glow('m');setMsg('이제 긴 빨간 바늘을 보세요. 12를 가리키면 0분이고, 숫자 하나를 지날 때마다 5분씩 늘어나요.','info')}
+    else{ck.glow('h');setMsg('짧은 바늘이 어떤 숫자를 가리키는지 천천히 살펴보세요.','info')}
   }else{
-    ck.showLabels(true);
-    if(Q.hint===1){ck.marks(null,it.m*6);setMsg('긴 빨간 바늘을 점선 동그라미에 맞춰 보세요.','info')}
-    else{ck.marks((it.h%12)*30+it.m*0.5,it.m*6);setMsg('짧은 파란 바늘도 점선 동그라미 쪽으로 맞춰요.','info')}
+    if(Q.hint===1){setMsg('긴 빨간 바늘이 12면 0분, 6이면 30분이에요. 숫자 하나를 지날 때마다 5분씩 늘어나요.','info')}
+    else{ck.marks(null,it.m*6);setMsg('점선 동그라미 쪽으로 긴 바늘을 옮겨 보세요. 짧은 바늘은 시 숫자 쪽으로 맞춰요.','info')}
   }
 }
 function speakQ(){
