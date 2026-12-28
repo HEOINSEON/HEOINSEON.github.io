@@ -127,7 +127,7 @@ function pgQueue(now){if(!ENDPOINT||!S.id)return;const sig=S.r+"|"+pgKeys().join
   if(pgT)return;pgT=setTimeout(pgSend,Math.max(0,3000-(Date.now()-pgLast)))}
 async function pgSend(){pgT=null;if(pgBusy){pgT=setTimeout(pgSend,3000);return}
   const k=pgKeys(),sig=S.r+"|"+k.join(",");if(sig===pgSig)return;pgBusy=true;pgLast=Date.now();
-  const body=JSON.stringify({v:3,t:"prog",id:S.id,rid:S.rid,loc:pgLoc(),k:k.join(","),sec:S.start?Math.round(((S.end||Date.now())-S.start)/1000):0,hints:S.hint||0,wrong:S.wrong||0});
+  const body=JSON.stringify({v:3,t:"prog",id:S.id,rid:S.rid,loc:pgLoc(),k:k.join(","),rf:D.rooms.map((R,i)=>(S.ref&&S.ref[i])||""),sec:S.start?Math.round(((S.end||Date.now())-S.start)/1000):0,hints:S.hint||0,wrong:S.wrong||0});
   let ok=false;try{const ac=new AbortController(),to=setTimeout(()=>ac.abort(),20000);const r=await fetch(ENDPOINT,{method:"POST",body,signal:ac.signal});clearTimeout(to);const j=await r.json();ok=!!(j&&j.ok)}catch(e){}
   pgBusy=false;if(ok){pgSig=sig;pgQueue()}else if(!pgT)pgT=setTimeout(pgSend,15000+Math.random()*15000)}
 
